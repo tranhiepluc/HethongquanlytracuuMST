@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra Cứu Mã Số Thuế</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="bg-animated"></div>
+
+<!-- ====== HEADER ====== -->
+<header id="main-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-gray-900 leading-tight">Tra Cứu <span style="color:#0d9488">Mã Số Thuế</span></h1>
+                    <p class="text-[10px] text-gray-400 leading-none">Hệ thống tra cứu mã số thuế</p>
+                </div>
+            </div>
+
+            <!-- Nav -->
+            <nav class="hidden md:flex items-center gap-1">
+                <a href="#" id="nav-tracuu" onclick="switchTab('home'); return false;" class="nav-link active">
+                    <i class="fa-solid fa-magnifying-glass mr-2 text-xs"></i> Tra cứu
+                </a>
+                <a href="#" id="nav-baiviet" onclick="switchTab('blog'); return false;" class="nav-link">
+                    <i class="fa-regular fa-file-lines mr-2 text-xs"></i> Bài viết
+                </a>
+                <a href="#" id="nav-taikhoan" onclick="switchTab('account'); return false;" class="nav-link">
+                    <i class="fa-regular fa-user mr-2 text-xs"></i> Tài khoản
+                </a>
+                <a href="#" id="nav-hopdong" onclick="switchTab('contract'); return false;" class="nav-link">
+                    <i class="fa-regular fa-handshake mr-2 text-xs"></i> Hợp đồng
+                </a>
+            </nav>
+
+            <!-- User -->
+            <div class="hidden md:flex items-center gap-3 border-l border-gray-100 pl-5">
+                <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm text-white" style="background:linear-gradient(135deg,#0d9488,#6366f1)">N</div>
+                <div>
+                    <p class="text-sm font-semibold text-gray-900 leading-tight">Người dùng</p>
+                    <p class="text-xs text-gray-400">admin@demo.com</p>
+                </div>
+                <button class="text-gray-300 hover:text-gray-500 ml-1 transition-colors">
+                    <i class="fa-solid fa-arrow-right-from-bracket text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast-success" style="position:absolute;right:16px;top:72px;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #6ee7b7;color:#065f46;padding:12px 18px;border-radius:14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.10);z-index:100;min-width:280px;transform:translateY(-8px);opacity:0;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);">
+            <div style="width:24px;height:24px;background:#10b981;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;flex-shrink:0;">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <p style="font-weight:600;font-size:0.875rem">Tra cứu thành công!</p>
+                <p style="font-size:0.75rem;opacity:0.8">Đã nhận kết quả từ 3 nguồn API</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ====== HOME VIEW ====== -->
+<div id="home-view" class="page-wrap">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Hero -->
+        <div id="hero-section" class="text-center mb-10">
+            <div class="hero-badge">
+                <i class="fa-solid fa-bolt text-xs"></i>
+                Tra cứu tức thì • Dữ liệu từ 3 nguồn
+            </div>
+            <h2 class="hero-title">Tra cứu Mã số thuế<br>Doanh nghiệp (MST)</h2>
+            <p style="color:#64748b;font-size:0.95rem;animation:fadeIn 0.6s 0.2s ease-out both;opacity:0">
+                Truy cập hồ sơ xác minh thuế, tình trạng đăng ký và dữ liệu tuân thủ doanh<br>nghiệp trong tích tắc.
+            </p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-card mb-10">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <i class="fa-solid fa-magnifying-glass" style="color:#94a3b8"></i>
+                <h3 style="font-weight:700;color:#111827;font-size:0.95rem">Tra cứu mã số thuế</h3>
+            </div>
+            <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:18px">Nhập mã số thuế để tra cứu thông tin doanh nghiệp từ nhiều nguồn đáng tin cậy.</p>
+
+            <div style="display:flex;flex-direction:column;gap:12px" class="sm:flex-row">
+                <div style="flex:1;display:flex;align-items:center;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;overflow:hidden;transition:all 0.2s" id="search-wrapper">
+                    <i class="fa-solid fa-hashtag" style="color:#cbd5e1;padding:0 14px;font-size:0.875rem"></i>
+                    <input type="text" id="mst-input" placeholder="Nhập mã số thuế (VD: 0123456789)"
+                        style="flex:1;background:transparent;border:none;padding:14px 14px 14px 0;font-size:0.875rem;color:#1e293b;outline:none;font-family:'Inter',sans-serif">
+                </div>
+                <button id="btn-tracuu" class="btn-primary">
+                    <i id="search-icon" class="fa-solid fa-magnifying-glass text-sm"></i>
+                    <span id="search-text">Tra cứu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Home Content -->
+        <div id="home-content">
+            <!-- Features -->
+            <div class="section-title">Tính năng nổi bật</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:40px">
+                <div class="card" style="padding:24px">
+                    <div class="feature-icon" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#3b82f6"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h4 style="font-weight:700;color:#111827;margin-bottom:6px;font-size:0.9rem">Tra cứu đa nguồn</h4>
+                    <p style="font-size:0.75rem;color:#94a3b8;line-height:1.6">Phần mềm chạy hoàn toàn trên web, truy cập mọi thiết bị.</p>
+                </div>
+                <div class="card" style="padding:24px">
+                    <div class="feature-icon" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#10b981"><i class="fa-regular fa-thumbs-up"></i></div>
+                    <h4 style="font-weight:700;color:#111827;margin-bottom:6px;font-size:0.9rem">Đánh giá độ tin cậy</h4>
+                    <p style="font-size:0.75rem;color:#94a3b8;line-height:1.6">Vote thông tin đúng để giúp cộng đồng xác định nguồn đáng tin cậy.</p>
+                </div>
+                <div class="card" style="padding:24px">
+                    <div class="feature-icon" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);color:#f97316"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h4 style="font-weight:700;color:#111827;margin-bottom:6px;font-size:0.9rem">Báo cáo thông tin</h4>
+                    <p style="font-size:0.75rem;color:#94a3b8;line-height:1.6">Báo cáo thông tin sai lệch để admin kiểm tra và cập nhật dữ liệu.</p>
+                </div>
+                <div class="card" style="padding:24px">
+                    <div class="feature-icon" style="background:linear-gradient(135deg,#faf5ff,#ede9fe);color:#8b5cf6"><i class="fa-regular fa-file-lines"></i></div>
+                    <h4 style="font-weight:700;color:#111827;margin-bottom:6px;font-size:0.9rem">Tạo hợp đồng nhanh</h4>
+                    <p style="font-size:0.75rem;color:#94a3b8;line-height:1.6">Tự động điền thông tin MST vào mẫu hợp đồng có sẵn, tiết kiệm thời gian.</p>
+                </div>
+            </div>
+
+            <!-- Sample MST -->
+            <div class="card" style="padding:24px;margin-bottom:32px">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+                    <i class="fa-regular fa-star" style="color:#f59e0b"></i>
+                    <h3 style="font-weight:700;color:#111827;font-size:0.9rem">MST mẫu – Click để tra cứu nhanh</h3>
+                </div>
+                <p style="font-size:0.75rem;color:#94a3b8;margin-bottom:18px">Thử tra cứu với các mã số thuế mẫu bên dưới</p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                    <div class="mst-sample" data-mst="0123456789">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                            <div style="width:8px;height:8px;border-radius:50%;background:#10b981"></div>
+                            <p style="font-size:0.875rem;font-weight:700;color:#111827">0123456789</p>
+                        </div>
+                        <p style="font-size:0.7rem;color:#64748b;text-transform:uppercase;letter-spacing:0.05em">CÔNG TY TNHH CÔNG NGHỆ ABC</p>
+                    </div>
+                    <div class="mst-sample" data-mst="0987654321">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                            <div style="width:8px;height:8px;border-radius:50%;background:#10b981"></div>
+                            <p style="font-size:0.875rem;font-weight:700;color:#111827">0987654321</p>
+                        </div>
+                        <p style="font-size:0.7rem;color:#64748b;text-transform:uppercase;letter-spacing:0.05em">TẬP ĐOÀN ĐẦU TƯ XYZ</p>
+                    </div>
+                    <div class="mst-sample" data-mst="0312345678">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                            <div style="width:8px;height:8px;border-radius:50%;background:#f59e0b"></div>
+                            <p style="font-size:0.875rem;font-weight:700;color:#111827">0312345678</p>
+                        </div>
+                        <p style="font-size:0.7rem;color:#64748b;text-transform:uppercase;letter-spacing:0.05em">CÔNG TY CỔ PHẦN DỊCH VỤ HCM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guide -->
+            <div class="card" style="padding:32px;margin-bottom:32px">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #f1f5f9">
+                    <div style="width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#dbeafe);display:flex;align-items:center;justify-content:center;color:#3b82f6">
+                        <i class="fa-regular fa-circle-question"></i>
+                    </div>
+                    <h3 style="font-weight:700;color:#111827">Hướng dẫn sử dụng</h3>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+                    <div style="display:flex;align-items:flex-start;gap:14px">
+                        <div class="guide-num" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#3b82f6">1</div>
+                        <div><h4 style="font-weight:600;color:#111827;font-size:0.875rem;margin-bottom:4px">Nhập mã số thuế</h4>
+                        <p style="font-size:0.75rem;color:#94a3b8">Nhập MST gồm 10-13 số vào ô tìm kiếm và nhấn "Tra cứu"</p></div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:14px">
+                        <div class="guide-num" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#10b981">4</div>
+                        <div><h4 style="font-weight:600;color:#111827;font-size:0.875rem;margin-bottom:4px">Báo cáo sai lệch</h4>
+                        <p style="font-size:0.75rem;color:#94a3b8">Phát hiện thông tin sai? Báo cáo để admin xem xét và cập nhật</p></div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:14px">
+                        <div class="guide-num" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#3b82f6">2</div>
+                        <div><h4 style="font-weight:600;color:#111827;font-size:0.875rem;margin-bottom:4px">Xem kết quả từ 3 nguồn</h4>
+                        <p style="font-size:0.75rem;color:#94a3b8">Hệ thống hiển thị kết quả từ 3 API, sắp xếp theo độ tin cậy</p></div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:14px">
+                        <div class="guide-num" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#10b981">5</div>
+                        <div><h4 style="font-weight:600;color:#111827;font-size:0.875rem;margin-bottom:4px">Tạo hợp đồng</h4>
+                        <p style="font-size:0.75rem;color:#94a3b8">Sau khi tra cứu, click "Làm hợp đồng" để tạo file tự động</p></div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:14px">
+                        <div class="guide-num" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#3b82f6">3</div>
+                        <div><h4 style="font-weight:600;color:#111827;font-size:0.875rem;margin-bottom:4px">Vote thông tin đúng</h4>
+                        <p style="font-size:0.75rem;color:#94a3b8">Đăng nhập để vote kết quả chính xác, giúp cải thiện độ tin cậy</p></div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:14px">
+                        <div class="guide-num" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#10b981">6</div>
+                        <div><h4 style="font-weight:600;color:#111827;font-size:0.875rem;margin-bottom:4px">Tải xuống</h4>
+                        <p style="font-size:0.75rem;color:#94a3b8">Download hợp đồng dạng text hoặc HTML để chỉnh sửa và sử dụng</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="card" style="padding:32px">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #f1f5f9">
+                    <div style="width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#dbeafe);display:flex;align-items:center;justify-content:center;color:#3b82f6">
+                        <i class="fa-regular fa-circle-question"></i>
+                    </div>
+                    <h3 style="font-weight:700;color:#111827">Câu hỏi thường gặp</h3>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:20px">
+                    <div class="faq-item">
+                        <h4 style="font-weight:600;color:#111827;font-size:0.875rem;margin-bottom:8px">Tại sao có 3 kết quả khác nhau cho cùng 1 MST?</h4>
+                        <p style="font-size:0.8rem;color:#64748b;line-height:1.7">Hệ thống tra cứu từ 3 nguồn API khác nhau. Mỗi nguồn có thể cập nhật dữ liệu ở thời điểm khác nhau, dẫn đến sự khác biệt nhỏ về địa chỉ, tên công ty hoặc người đại diện.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4 style="font-weight:600;color:#111827;font-size:0.875rem;margin-bottom:8px">Làm sao biết kết quả nào đúng nhất?</h4>
+                        <p style="font-size:0.8rem;color:#64748b;line-height:1.7">Kết quả được sắp xếp theo số lượt vote từ cộng đồng. Kết quả có nhiều vote hơn thường đáng tin cậy hơn.</p>
+                    </div>
+                    <div style="padding-bottom:0">
+                        <h4 style="font-weight:600;color:#111827;font-size:0.875rem;margin-bottom:8px">Có cần đăng nhập không?</h4>
+                        <p style="font-size:0.8rem;color:#64748b;line-height:1.7">Không bắt buộc. Bạn có thể tra cứu MST mà không cần đăng nhập.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Content -->
+        <div id="result-content" class="hidden" style="opacity:0;transition:opacity 0.5s;margin-top:8px">
+            <h2 id="result-title-text" style="font-size:1.5rem;font-weight:800;color:#111827;margin-bottom:20px">Kết quả tra cứu:</h2>
+
+            <div class="info-alert info-alert-green">
+                <i class="fa-regular fa-circle-check" style="color:#059669;margin-top:2px"></i>
+                <p style="font-size:0.85rem;color:#065f46"><span style="font-weight:600">Đã đăng nhập:</span> Người dùng Demo. Bạn có thể vote và báo cáo thông tin.</p>
+            </div>
+            <div class="info-alert info-alert-blue">
+                <i class="fa-regular fa-circle-check" style="color:#3b82f6;margin-top:2px"></i>
+                <p style="font-size:0.85rem;color:#1d4ed8">Tìm thấy <strong>3 kết quả</strong> từ các nguồn khác nhau. Kết quả được sắp xếp theo độ tin cậy (số lượt vote).</p>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:16px">
+                <!-- API 1 - VietQR -->
+                <div class="result-card" id="result-api1">
+                    <div class="result-header">
+                        <div style="display:flex;align-items:center;gap:10px">
+                            <span class="api-badge">API 1 — VietQR</span>
+                            <span class="api1-status" style="font-size:0.8rem;color:#64748b;display:flex;align-items:center;gap:5px"><i class="fa-solid fa-spinner fa-spin"></i> Đang tải...</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px">
+                            <button class="btn-vote"><i class="fa-regular fa-thumbs-up"></i> Vote</button>
+                            <button class="btn-report" onclick="openReportModal()"><i class="fa-solid fa-triangle-exclamation"></i> Báo cáo</button>
+                        </div>
+                    </div>
+                    <div style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Mã số thuế</p><p style="font-size:0.875rem;font-weight:600;color:#111827" id="api1-mst">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Tên công ty</p><p style="font-size:0.875rem;font-weight:600;color:#111827;text-transform:uppercase" id="api1-ten">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Địa chỉ</p><p style="font-size:0.875rem;font-weight:500;color:#374151" id="api1-diachi">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Trạng thái</p><p id="api1-trangthai">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Người đại diện</p><p style="font-size:0.875rem;font-weight:500;color:#374151" id="api1-daidien">---</p></div>
+                    </div>
+                </div>
+
+                <!-- API 2 - XInvoice -->
+                <div class="result-card" id="result-api2">
+                    <div class="result-header">
+                        <div style="display:flex;align-items:center;gap:10px">
+                            <span class="api-badge">API 2 — XInvoice</span>
+                            <span class="api2-status" style="font-size:0.8rem;color:#64748b;display:flex;align-items:center;gap:5px"><i class="fa-solid fa-spinner fa-spin"></i> Đang tải...</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px">
+                            <button class="btn-vote"><i class="fa-regular fa-thumbs-up"></i> Vote</button>
+                            <button class="btn-report" onclick="openReportModal()"><i class="fa-solid fa-triangle-exclamation"></i> Báo cáo</button>
+                        </div>
+                    </div>
+                    <div style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Mã số thuế</p><p style="font-size:0.875rem;font-weight:600;color:#111827" id="api2-mst">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Tên công ty</p><p style="font-size:0.875rem;font-weight:600;color:#111827;text-transform:uppercase" id="api2-ten">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Địa chỉ</p><p style="font-size:0.875rem;font-weight:500;color:#374151" id="api2-diachi">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Trạng thái</p><p id="api2-trangthai">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Cơ quan thuế</p><p style="font-size:0.875rem;font-weight:500;color:#374151" id="api2-coquanthue">---</p></div>
+                    </div>
+                </div>
+
+                <!-- API 3 - Esgoo -->
+                <div class="result-card" id="result-api3">
+                    <div class="result-header">
+                        <div style="display:flex;align-items:center;gap:10px">
+                            <span class="api-badge">API 3 — Esgoo</span>
+                            <span class="api3-status" style="font-size:0.8rem;color:#64748b;display:flex;align-items:center;gap:5px"><i class="fa-solid fa-spinner fa-spin"></i> Đang tải...</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px">
+                            <button class="btn-vote"><i class="fa-regular fa-thumbs-up"></i> Vote</button>
+                            <button class="btn-report" onclick="openReportModal()"><i class="fa-solid fa-triangle-exclamation"></i> Báo cáo</button>
+                        </div>
+                    </div>
+                    <div style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Mã số thuế</p><p style="font-size:0.875rem;font-weight:600;color:#111827" id="api3-mst">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Tên công ty</p><p style="font-size:0.875rem;font-weight:600;color:#111827;text-transform:uppercase" id="api3-ten">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Địa chỉ</p><p style="font-size:0.875rem;font-weight:500;color:#374151" id="api3-diachi">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Tình trạng</p><p id="api3-tinhtrang">---</p></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em">Người đại diện</p><p style="font-size:0.875rem;font-weight:500;color:#374151" id="api3-daidien">---</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:32px;text-align:center">
+                <button onclick="switchTab('home')" style="color:#0d9488;font-weight:600;font-size:0.875rem;background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:gap 0.2s">
+                    <i class="fa-solid fa-arrow-left"></i> Quay lại trang chủ
+                </button>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ====== BLOG VIEW ====== -->
+<div id="blog-view" class="hidden page-wrap">
+    <div class="blog-hero" style="padding:80px 16px">
+        <div style="position:relative;z-index:1;max-width:700px;margin:0 auto;text-align:center">
+            <h2 style="font-size:2.25rem;font-weight:800;color:white;margin-bottom:16px;line-height:1.2">Kiến thức & Tin tức Thuế mới nhất</h2>
+            <p style="color:#94a3b8;margin-bottom:28px;font-size:0.9rem">Cập nhật quy định pháp luật, hướng dẫn kê khai và các thông tin quan trọng về mã số thuế doanh nghiệp.</p>
+            <div style="position:relative;max-width:500px;margin:0 auto">
+                <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#64748b"></i>
+                <input type="text" placeholder="Tìm kiếm bài viết..." class="blog-search">
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div style="margin-bottom:40px">
+            <h3 style="font-size:1.75rem;font-weight:800;color:#111827;margin-bottom:8px">Kiến thức Thuế & Doanh nghiệp</h3>
+            <p style="color:#64748b;font-size:0.875rem">Hướng dẫn chuyên gia về luật thuế, đăng ký kinh doanh và tuân thủ tài chính.</p>
+        </div>
+
+        <!-- Featured -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:56px;align-items:center" class="lg:grid-cols-2 grid-cols-1">
+            <div style="background:linear-gradient(135deg,#134e4a,#0f766e,#1e3a5f);border-radius:24px;height:360px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+                <div style="color:rgba(255,255,255,0.08);font-weight:900;font-size:3.5rem;line-height:1.1;text-align:center;letter-spacing:-0.05em">FEATURE<br>ARTICLE</div>
+                <div style="position:absolute;top:24px;left:24px;background:rgba(13,148,136,0.8);color:white;font-size:0.7rem;font-weight:700;padding:4px 12px;border-radius:100px">NỔI BẬT</div>
+            </div>
+            <div style="padding:8px 0">
+                <span style="background:rgba(59,130,246,0.1);color:#3b82f6;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:100px;letter-spacing:0.05em">BÀI VIẾT NỔI BẬT</span>
+                <h4 style="font-size:1.6rem;font-weight:800;color:#111827;margin:12px 0 16px;line-height:1.3;cursor:pointer" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#111827'">Hiểu về quy trình đăng ký MST mới cho năm 2024</h4>
+                <p style="color:#64748b;margin-bottom:28px;line-height:1.7;font-size:0.875rem">Cẩm nang toàn diện về các doanh nghiệp có thể thực hiện các yêu cầu định danh thuế mới cập nhật và đảm bảo tuân thủ đầy đủ các quy định mới nhất.</p>
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                    <div style="display:flex;align-items:center;gap:12px">
+                        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0d9488,#6366f1);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.875rem">BB</div>
+                        <div>
+                            <p style="font-size:0.875rem;font-weight:600;color:#111827">Ban biên tập</p>
+                            <p style="font-size:0.72rem;color:#94a3b8">24 thg 1, 2024 • 8 phút đọc</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary" style="padding:10px 20px;font-size:0.8rem">Đọc thêm <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:48px">
+            <div>
+                <div style="display:flex;gap:24px;border-bottom:1px solid #f1f5f9;margin-bottom:28px;overflow-x:auto" class="no-scrollbar">
+                    <button class="blog-tab blog-tab-active">Tất cả</button>
+                    <button class="blog-tab">Luật thuế</button>
+                    <button class="blog-tab">Đăng ký</button>
+                    <button class="blog-tab">Tư vấn tài chính</button>
+                    <button class="blog-tab">Tuân thủ</button>
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:32px; padding: 20px;">
+                    
+                    <div class="post-card" style="cursor:pointer; background: white; border-radius: 16px; overflow: hidden; transition: all 0.3s ease; border: 1px solid #f1f5f9;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 20px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <div style="width:100%; aspect-ratio:16/9; overflow:hidden;">
+                            <img src="img/a1.avif" alt="Thuế" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div style="padding: 20px;">
+                            <span style="background:rgba(13,148,136,0.1); color:#0d9488; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:100px; text-transform: uppercase;">Tuân thủ</span>
+                            <h4 style="font-size:1.1rem; font-weight:700; color:#111827; margin:12px 0 8px; line-height:1.4; transition: 0.2s;" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#111827'">5 lỗi thường gặp khi quyết toán thuế hàng năm</h4>
+                            <p style="font-size:0.9rem; color:#64748b; margin-bottom:16px; line-height:1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">Tránh những sai lầm phổ biến có thể dẫn đến việc bị thanh tra hoặc xử phạt hành chính.</p>
+                            <span style="color:#0d9488; font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:6px;">Đọc bài viết <i class="fas fa-arrow-right" style="font-size: 12px;"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="post-card" style="cursor:pointer; background: white; border-radius: 16px; overflow: hidden; transition: all 0.3s ease; border: 1px solid #f1f5f9;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 20px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <div style="width:100%; aspect-ratio:16/9; overflow:hidden;">
+                            <img src="img/a2.avif" alt="Tối ưu" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div style="padding: 20px;">
+                            <span style="background:rgba(13,148,136,0.1); color:#0d9488; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:100px; text-transform: uppercase;">Chiến lược</span>
+                            <h4 style="font-size:1.1rem; font-weight:700; color:#111827; margin:12px 0 8px; line-height:1.4;" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#111827'">Tối ưu hóa dòng tiền cho tăng trưởng Quý 3</h4>
+                            <p style="font-size:0.9rem; color:#64748b; margin-bottom:16px; line-height:1.6;">Các chiến lược quản lý các khoản phải thu và phải trả hiệu quả cho doanh nghiệp SMEs.</p>
+                            <span style="color:#0d9488; font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:6px;">Đọc bài viết <i class="fas fa-arrow-right" style="font-size: 12px;"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="post-card" style="cursor:pointer; background: white; border-radius: 16px; overflow: hidden; transition: all 0.3s ease; border: 1px solid #f1f5f9;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 20px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <div style="width:100%; aspect-ratio:16/9; overflow:hidden;">
+                            <img src="img/a3.jpg" alt="Đăng ký" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div style="padding: 20px;">
+                            <span style="background:rgba(13,148,136,0.1); color:#0d9488; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:100px; text-transform: uppercase;">Đăng ký</span>
+                            <h4 style="font-size:1.1rem; font-weight:700; color:#111827; margin:12px 0 8px; line-height:1.4;" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#111827'">Hướng dẫn đăng ký doanh nghiệp liên tỉnh</h4>
+                            <p style="font-size:0.9rem; color:#64748b; margin-bottom:16px; line-height:1.6;">Quy trình từng bước cho các doanh nghiệp muốn mở rộng quy mô hoạt động.</p>
+                            <span style="color:#0d9488; font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:6px;">Đọc bài viết <i class="fas fa-arrow-right" style="font-size: 12px;"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="post-card" style="cursor:pointer; background: white; border-radius: 16px; overflow: hidden; transition: all 0.3s ease; border: 1px solid #f1f5f9;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 20px rgba(0,0,0,0.1)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        <div style="width:100%; aspect-ratio:16/9; overflow:hidden;">
+                            <img src="img/a4.jpg" alt="Đăng ký" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div style="padding: 20px;">
+                            <span style="background:rgba(13,148,136,0.1); color:#0d9488; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:100px; text-transform: uppercase;">Đăng ký</span>
+                            <h4 style="font-size:1.1rem; font-weight:700; color:#111827; margin:12px 0 8px; line-height:1.4;" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#111827'">Hướng dẫn đăng ký doanh nghiệp liên tỉnh</h4>
+                            <p style="font-size:0.9rem; color:#64748b; margin-bottom:16px; line-height:1.6;">Quy trình từng bước cho các doanh nghiệp muốn mở rộng quy mô hoạt động.</p>
+                            <span style="color:#0d9488; font-size:0.85rem; font-weight:600; display:flex; align-items:center; gap:6px;">Đọc bài viết <i class="fas fa-arrow-right" style="font-size: 12px;"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top:36px;text-align:center">
+                    <button style="border:1.5px solid #e2e8f0;color:#374151;background:white;padding:10px 28px;border-radius:12px;font-weight:600;font-size:0.875rem;cursor:pointer;transition:all 0.2s" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">Xem thêm bài viết</button>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="font-weight:700;color:#111827;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-size:0.875rem"><i class="fa-solid fa-layer-group" style="color:#3b82f6"></i> Danh mục</h4>
+                <div style="margin-bottom:32px">
+                    <a href="#" class="cat-link">Pháp luật thuế <span class="cat-badge">12</span></a>
+                    <a href="#" class="cat-link">Thành lập doanh nghiệp <span class="cat-badge">8</span></a>
+                    <a href="#" class="cat-link">Lập kế hoạch tài chính <span class="cat-badge">15</span></a>
+                    <a href="#" class="cat-link" style="border-bottom:none">Kiểm toán ngành <span class="cat-badge">6</span></a>
+                </div>
+
+                <div style="background:linear-gradient(135deg,#f0f9ff,#eff6ff);border-radius:20px;padding:24px;margin-bottom:32px;border:1px solid #bfdbfe">
+                    <h4 style="font-weight:700;color:#111827;margin-bottom:8px">Cập nhật tin tức</h4>
+                    <p style="font-size:0.8rem;color:#64748b;margin-bottom:16px;line-height:1.6">Nhận các cảnh báo về thuế và hướng dẫn doanh nghiệp mới nhất.</p>
+                    <input type="email" placeholder="Địa chỉ email" class="styled-input" style="margin-bottom:12px">
+                    <button class="btn-dark" style="width:100%;padding:12px;text-align:center">Đăng ký ngay</button>
+                    <p style="font-size:0.7rem;color:#94a3b8;text-align:center;margin-top:10px">Có thể hủy đăng ký bất cứ lúc nào.</p>
+                </div>
+
+                <h4 style="font-weight:700;color:#111827;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-size:0.875rem"><i class="fa-solid fa-fire-flame-curved" style="color:#f97316"></i> Bài viết phổ biến</h4>
+                <div style="display:flex;flex-direction:column;gap:12px">
+                    <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+                        <div style="width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.5rem">🪴</div>
+                        <div><h5 style="font-size:0.8rem;font-weight:700;color:#111827;line-height:1.4" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#111827'">Bài viết phổ biến</h5><p style="font-size:0.72rem;color:#94a3b8;margin-top:4px">4.2k Lượt đọc</p></div>
+                    </a>
+                    <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+                        <div style="width:60px;height:60px;border-radius:12px;background:#f1f5f9;flex-shrink:0;border:1px solid #e2e8f0"></div>
+                        <div><h5 style="font-size:0.8rem;font-weight:700;color:#111827;line-height:1.4" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#111827'">Chuẩn bị cho thanh tra Chính phủ: Danh sách cần kiểm tra</h5><p style="font-size:0.72rem;color:#94a3b8;margin-top:4px">4.2k Lượt đọc</p></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- ====== ACCOUNT VIEW ====== -->
+<div id="account-view" class="hidden page-wrap">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div style="margin-bottom:28px">
+            <h3 style="font-size:1.25rem;font-weight:800;color:#111827;margin-bottom:4px">Thông tin tài khoản</h3>
+            <p style="font-size:0.875rem;color:#64748b;margin-bottom:20px">Thông tin cá nhân và cài đặt tài khoản</p>
+
+            <div class="card" style="padding:32px;margin-bottom:20px">
+                <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px">
+                    <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#0d9488,#6366f1);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;color:white;flex-shrink:0;box-shadow:0 8px 24px rgba(13,148,136,0.3)">QT</div>
+                    <div>
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+                            <h4 style="font-size:1.5rem;font-weight:800;color:#111827">Người dùng</h4>
+                            <span style="background:#111827;color:white;font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:100px">user</span>
+                        </div>
+                        <p style="font-size:0.875rem;color:#64748b;display:flex;align-items:center;gap:8px"><i class="fa-regular fa-envelope" style="color:#94a3b8"></i> admin@demo.com</p>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div style="background:#f8fafc;border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;border:1px solid #f1f5f9">
+                        <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#3b82f6;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-regular fa-user"></i></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:2px">Vai trò</p><p style="font-size:0.875rem;font-weight:600;color:#111827">Người dùng</p></div>
+                    </div>
+                    <div style="background:#f8fafc;border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;border:1px solid #f1f5f9">
+                        <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#10b981;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-regular fa-clock"></i></div>
+                        <div><p style="font-size:0.72rem;color:#94a3b8;margin-bottom:2px">Lịch sử tra cứu</p><p style="font-size:0.875rem;font-weight:600;color:#111827">0 lần</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="padding:32px;margin-bottom:24px">
+            <h3 style="font-size:1rem;font-weight:700;color:#111827;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i class="fa-regular fa-clock" style="color:#94a3b8"></i> Lịch sử tra cứu</h3>
+            <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:28px">Danh sách các mã số thuế bạn đã tra cứu gần đây</p>
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 0;text-align:center">
+                <div style="width:64px;height:64px;border-radius:50%;background:#f8fafc;border:1.5px dashed #e2e8f0;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:1.5rem;margin-bottom:16px"><i class="fa-regular fa-clock"></i></div>
+                <h4 style="color:#374151;font-weight:600;margin-bottom:6px">Chưa có lịch sử tra cứu</h4>
+                <p style="font-size:0.8rem;color:#94a3b8">Các mã số thuế bạn tra cứu sẽ được hiển thị tại đây</p>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+            <div class="stat-card">
+                <div class="stat-num" style="background:linear-gradient(135deg,#3b82f6,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">18</div>
+                <p style="color:#64748b;font-weight:500;font-size:0.875rem">Lượt tra cứu</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" style="background:linear-gradient(135deg,#10b981,#0d9488);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">43</div>
+                <p style="color:#64748b;font-weight:500;font-size:0.875rem">Đánh giá tin cậy</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">43</div>
+                <p style="color:#64748b;font-weight:500;font-size:0.875rem">Báo cáo sai</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- ====== CONTRACT VIEW ====== -->
+<div id="contract-view" class="hidden page-wrap">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:28px">
+            <div>
+                <h2 style="font-size:1.75rem;font-weight:800;color:#111827;margin-bottom:6px">Quản lý hợp đồng</h2>
+                <p style="color:#64748b;font-size:0.875rem">Mẫu hợp đồng, tra cứu và tạo hợp đồng</p>
+            </div>
+            <button onclick="openUploadModal()" style="background:linear-gradient(135deg,#111827,#374151);color:white;padding:11px 20px;border-radius:12px;font-size:0.875rem;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;border:none;box-shadow:0 4px 12px rgba(0,0,0,0.18);transition:all 0.2s" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+                <i class="fa-solid fa-arrow-up-from-bracket"></i> Upload mẫu Word
+            </button>
+        </div>
+
+        <!-- Upload status -->
+        <div style="background:linear-gradient(135deg,#eff6ff,#eef2ff);border:1px solid #bfdbfe;border-radius:20px;padding:24px;margin-bottom:24px">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px">
+                <div style="display:flex;gap:16px">
+                    <div style="width:48px;height:48px;background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:14px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0;box-shadow:0 4px 12px rgba(99,102,241,0.3)">
+                        <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size:1rem;font-weight:700;color:#111827;margin-bottom:4px">Mẫu hợp đồng của bạn</h3>
+                        <p style="font-size:0.8rem;color:#374151;margin-bottom:2px" id="contract-upload-count">Đã upload: <span style="font-weight:700;color:#3b82f6">0/3</span> mẫu</p>
+                        <p style="font-size:0.72rem;color:#64748b;margin-bottom:6px">3 slot upload miễn phí còn lại</p>
+                        <p style="font-size:0.72rem;color:#10b981;font-weight:600;display:flex;align-items:center;gap:5px"><i class="fa-solid fa-check"></i> Tạo hợp đồng không giới hạn</p>
+                    </div>
+                </div>
+                <button onclick="openExpandModal()" style="background:linear-gradient(135deg,#3b82f6,#6366f1);color:white;padding:10px 20px;border-radius:12px;font-size:0.875rem;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(99,102,241,0.3);transition:all 0.2s;flex-shrink:0" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fa-solid fa-bolt"></i> Mở rộng +5 mẫu
+                </button>
+            </div>
+            <div style="background:rgba(255,255,255,0.5);border-radius:100px;height:8px;overflow:hidden">
+                <div class="progress-fill" id="contract-progress-bar" style="width:0%;height:100%"></div>
+            </div>
+        </div>
+
+        <!-- How to use -->
+        <div class="card" style="padding:32px;margin-bottom:24px">
+            <h3 style="font-weight:700;color:#111827;margin-bottom:24px">Cách sử dụng</h3>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center">
+                <div>
+                    <div class="step-circle" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#3b82f6">1</div>
+                    <h4 style="font-weight:700;color:#111827;font-size:0.8rem;margin-bottom:4px">Nhập MST</h4>
+                    <p style="font-size:0.72rem;color:#94a3b8">Tra cứu thông tin công ty</p>
+                </div>
+                <div>
+                    <div class="step-circle" style="background:linear-gradient(135deg,#faf5ff,#ede9fe);color:#8b5cf6">2</div>
+                    <h4 style="font-weight:700;color:#111827;font-size:0.8rem;margin-bottom:4px">Chọn mẫu</h4>
+                    <p style="font-size:0.72rem;color:#94a3b8">Lựa chọn template phù hợp</p>
+                </div>
+                <div>
+                    <div class="step-circle" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#10b981">3</div>
+                    <h4 style="font-weight:700;color:#111827;font-size:0.8rem;margin-bottom:4px">Tải xuống</h4>
+                    <p style="font-size:0.72rem;color:#94a3b8">Nhận hợp đồng điện tử</p>
+                </div>
+                <div>
+                    <div class="step-circle" style="background:linear-gradient(135deg,#fff7ed,#ffedd5);color:#f97316">4</div>
+                    <h4 style="font-weight:700;color:#111827;font-size:0.8rem;margin-bottom:4px">Ký số</h4>
+                    <p style="font-size:0.72rem;color:#94a3b8">Ký điện tử hợp pháp</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <!-- Template list -->
+            <div class="card" style="padding:28px;display:flex;flex-direction:column">
+                <h3 style="font-weight:700;color:#111827;margin-bottom:20px">Mẫu hợp đồng</h3>
+                <div id="contract-list-container" style="flex:1;display:flex;flex-direction:column">
+                    <div id="contract-empty-state" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 0;text-align:center;border:2px dashed #e2e8f0;border-radius:16px;background:#f8fafc">
+                        <i class="fa-regular fa-file-lines" style="font-size:3rem;color:#cbd5e1;margin-bottom:12px"></i>
+                        <h4 style="color:#374151;font-weight:600;margin-bottom:6px">Chưa có mẫu hợp đồng nào</h4>
+                        <p style="font-size:0.8rem;color:#94a3b8">Nhấn "Upload mẫu Word" để thêm mẫu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create contract -->
+            <div class="card" style="padding:28px">
+                <h3 style="font-weight:700;color:#111827;margin-bottom:20px">Tạo hợp đồng</h3>
+                <div style="margin-bottom:20px">
+                    <p style="font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:10px">Bước 1: Tra cứu thông tin công ty</p>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <div style="flex:1;min-width:160px;display:flex;align-items:center;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;overflow:hidden;transition:all 0.2s">
+                            <i class="fa-solid fa-hashtag" style="color:#cbd5e1;padding:0 12px;font-size:0.8rem"></i>
+                            <input type="text" id="contract-search-input" placeholder="Nhập mã số thuế" style="flex:1;background:transparent;border:none;padding:11px 8px;font-size:0.8rem;outline:none;font-family:'Inter',sans-serif">
+                        </div>
+                        <button id="btn-contract-search" style="background:#111827;color:white;padding:11px 18px;border-radius:12px;font-size:0.8rem;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.2s;white-space:nowrap" onmouseover="this.style.background='#000'" onmouseout="this.style.background='#111827'">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i> Tra cứu
+                        </button>
+                    </div>
+                    <p style="font-size:0.7rem;color:#94a3b8;margin-top:8px">VD: 0401726504, 0123456789, 0100109106</p>
+                    <div id="step1-company-info" class="hidden" style="margin-top:14px">
+                        <h4 style="font-size:0.8rem;font-weight:700;color:#065f46;margin-bottom:8px">Thông tin công ty</h4>
+                        <div style="font-size:0.8rem;color:#065f46;display:flex;flex-direction:column;gap:4px">
+                            <p><span style="font-weight:600">Tên:</span> <span id="c-info-ten"></span></p>
+                            <p><span style="font-weight:600">MST:</span> <span id="c-info-mst"></span></p>
+                            <p><span style="font-weight:600">Địa chỉ:</span> <span id="c-info-diachi"></span></p>
+                            <p><span style="font-weight:600">Người đại diện:</span> <span id="c-info-daidien"></span></p>
+                            <p><span style="font-weight:600">Điện thoại:</span> 028.3824.5678</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:20px">
+                    <p style="font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:10px">Bước 2: Chọn mẫu hợp đồng</p>
+                    <div id="step2-status">
+                        <p style="font-size:0.8rem;color:#94a3b8;font-style:italic">Chọn mẫu từ danh sách bên trái</p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:20px">
+                    <p style="font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:10px">Bước 3: Tạo và tải hợp đồng</p>
+                    <button id="btn-create-contract" disabled style="width:100%;background:#f1f5f9;color:#94a3b8;cursor:not-allowed;padding:13px;border-radius:12px;font-size:0.875rem;font-weight:600;border:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.3s">
+                        <i class="fa-regular fa-file-lines"></i> Tạo hợp đồng và tải về
+                    </button>
+                </div>
+
+                <div style="background:#f8fafc;border:1px solid #f1f5f9;border-radius:12px;padding:14px;font-size:0.75rem;color:#94a3b8;line-height:1.6">
+                    Lưu ý: Hệ thống sẽ tự động điền thông tin từ MST vào file Word mẫu. Vui lòng kiểm tra kỹ thông tin trước khi sử dụng hợp đồng.
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer style="background:linear-gradient(135deg,#f8fafc,#ffffff);border-top:1px solid rgba(0,0,0,0.06);padding:48px 0 24px;margin-top:48px;position:relative;z-index:1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:40px;margin-bottom:40px">
+            <div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+                    <div class="logo-icon"><i class="fa-solid fa-shield-halved text-sm"></i></div>
+                    <div>
+                        <h2 style="font-size:1rem;font-weight:700;color:#111827">Tra Cứu <span style="color:#0d9488">Mã Số Thuế</span></h2>
+                        <p style="font-size:0.65rem;color:#94a3b8">Hệ thống tra cứu mã số thuế</p>
+                    </div>
+                </div>
+                <p style="font-size:0.75rem;color:#94a3b8;margin-bottom:20px;line-height:1.7">Sivip được thành lập từ tháng 6/2011, chuyên sâu trong lĩnh vực phần mềm kế toán online và giải pháp quản lý toàn diện doanh nghiệp.</p>
+                <div style="display:flex;gap:8px">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-telegram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 style="font-weight:700;color:#111827;margin-bottom:16px;font-size:0.875rem">Liên kết</h3>
+                <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:10px">
+                    <li><a href="#" onclick="switchTab('home');return false" style="color:#64748b;font-size:0.8rem;text-decoration:none;display:flex;align-items:center;gap:8px;transition:color 0.2s" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#64748b'"><i class="fa-solid fa-arrow-right text-xs"></i> Tra cứu MST</a></li>
+                    <li><a href="#" onclick="switchTab('blog');return false" style="color:#64748b;font-size:0.8rem;text-decoration:none;display:flex;align-items:center;gap:8px;transition:color 0.2s" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#64748b'"><i class="fa-solid fa-arrow-right text-xs"></i> Bài viết</a></li>
+                    <li><a href="#" style="color:#64748b;font-size:0.8rem;text-decoration:none;display:flex;align-items:center;gap:8px;transition:color 0.2s" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#64748b'"><i class="fa-solid fa-arrow-right text-xs"></i> Hướng dẫn sử dụng</a></li>
+                    <li><a href="#" style="color:#64748b;font-size:0.8rem;text-decoration:none;display:flex;align-items:center;gap:8px;transition:color 0.2s" onmouseover="this.style.color='#0d9488'" onmouseout="this.style.color='#64748b'"><i class="fa-solid fa-arrow-right text-xs"></i> Chính sách bảo mật</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 style="font-weight:700;color:#111827;margin-bottom:16px;font-size:0.875rem">Liên hệ</h3>
+                <div style="display:flex;flex-direction:column;gap:14px">
+                    <div style="display:flex;align-items:flex-start;gap:12px">
+                        <div style="width:36px;height:36px;border-radius:10px;background:#111827;color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-phone text-xs"></i></div>
+                        <div><p style="font-size:0.8rem;font-weight:600;color:#111827;margin-bottom:2px">Gọi cho chúng tôi</p><p style="font-size:0.72rem;color:#64748b">02363 668 959 - 0912 010 329</p></div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:12px">
+                        <div style="width:36px;height:36px;border-radius:10px;background:#111827;color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-regular fa-envelope text-xs"></i></div>
+                        <div><p style="font-size:0.8rem;font-weight:600;color:#111827;margin-bottom:2px">Email</p><p style="font-size:0.72rem;color:#0d9488;cursor:pointer">auto@sivip.vn</p></div>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:12px">
+                        <div style="width:36px;height:36px;border-radius:10px;background:#111827;color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-location-dot text-xs"></i></div>
+                        <div><p style="font-size:0.8rem;font-weight:600;color:#111827;margin-bottom:2px">Địa chỉ</p><p style="font-size:0.72rem;color:#64748b">253-255 Văn Tiến Dũng, Phường Hòa Xuân, TP Đà Nẵng</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="border-top:1px solid #f1f5f9;padding-top:20px;text-align:center">
+            <p style="font-size:0.7rem;color:#94a3b8">&copy; 2026 Hệ thống tra cứu mã số thuế. Bảo lưu mọi quyền.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ====== REPORT MODAL ====== -->
+<div id="report-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeReportModal()">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeReportModal()"><i class="fa-solid fa-xmark text-sm"></i></button>
+        <div style="padding:32px">
+            <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#fff1f2,#ffe4e6);color:#ef4444;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:14px"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h3 style="font-size:1.2rem;font-weight:700;color:#111827;margin-bottom:6px">Báo cáo thông tin sai</h3>
+            <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:20px">Vui lòng mô tả chi tiết thông tin sai để chúng tôi xem xét và cập nhật</p>
+            <div style="margin-bottom:20px">
+                <label style="display:block;font-weight:600;color:#374151;font-size:0.875rem;margin-bottom:8px">Lý do báo cáo</label>
+                <textarea id="report-textarea" class="styled-textarea" placeholder="VD: Địa chỉ không chính xác, công ty đã ngừng hoạt động"></textarea>
+            </div>
+            <div style="display:flex;gap:10px">
+                <button class="btn-outline" onclick="closeReportModal()">Hủy</button>
+                <button class="btn-dark" onclick="submitReportModal()">Gửi báo cáo</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====== UPLOAD MODAL ====== -->
+<div id="upload-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeUploadModal()">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeUploadModal()"><i class="fa-solid fa-xmark text-sm"></i></button>
+        <div style="padding:32px">
+            <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#3b82f6;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:14px"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
+            <h3 style="font-size:1.2rem;font-weight:700;color:#111827;margin-bottom:6px">Upload mẫu hợp đồng</h3>
+            <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:24px">Tải lên file Word (.docx) làm mẫu hợp đồng</p>
+            <div style="margin-bottom:16px">
+                <label style="display:block;font-weight:600;color:#374151;font-size:0.875rem;margin-bottom:8px">Tên mẫu hợp đồng</label>
+                <input type="text" id="upload-name" class="styled-input" placeholder="VD: Hợp đồng mua bán hàng hóa">
+            </div>
+            <div style="margin-bottom:20px">
+                <label style="display:block;font-weight:600;color:#374151;font-size:0.875rem;margin-bottom:8px">File word</label>
+                <div style="background:#f8fafc;border:1.5px dashed #e2e8f0;border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all 0.2s" onclick="document.getElementById('file-upload').click()" onmouseover="this.style.borderColor='#0d9488';this.style.background='rgba(13,148,136,0.04)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.background='#f8fafc'">
+                    <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.5rem;color:#cbd5e1;margin-bottom:8px;display:block"></i>
+                    <p style="font-size:0.875rem;font-weight:600;color:#374151;margin-bottom:2px">Chọn tệp</p>
+                    <p id="file-name-display" style="font-size:0.75rem;color:#94a3b8">không có tệp nào được chọn</p>
+                    <input type="file" id="file-upload" accept=".doc,.docx" style="display:none" onchange="updateFileName(this)">
+                </div>
+            </div>
+            <div class="upload-hint" style="margin-bottom:20px">
+                <p style="display:flex;align-items:center;gap:6px"><i class="fa-solid fa-info-circle"></i> Bạn còn 3/3 slot upload mẫu</p>
+            </div>
+            <div style="display:flex;gap:10px">
+                <button class="btn-outline" onclick="closeUploadModal()">Hủy</button>
+                <button class="btn-dark" onclick="submitUploadModal()">Upload</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====== EXPAND MODAL ====== -->
+<div id="expand-modal" class="modal-overlay hidden" onclick="if(event.target===this)closeExpandModal()">
+    <div class="modal-box" style="max-width:420px">
+        <button class="modal-close" onclick="closeExpandModal()"><i class="fa-solid fa-xmark text-sm"></i></button>
+        <div style="padding:32px">
+            <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#3b82f6;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:14px"><i class="fa-solid fa-bolt"></i></div>
+            <h3 style="font-size:1.2rem;font-weight:700;color:#111827;margin-bottom:6px">Mở rộng slot upload</h3>
+            <p style="font-size:0.8rem;color:#94a3b8;margin-bottom:24px">Thêm 5 mẫu hợp đồng (tổng 8 mẫu)</p>
+            <div style="background:linear-gradient(135deg,#f8fafc,#f1f5f9);border:1px solid #e2e8f0;border-radius:16px;padding:24px;text-align:center;margin-bottom:24px">
+                <div style="font-size:2rem;font-weight:900;color:#111827;margin-bottom:4px">199.000đ</div>
+                <p style="font-size:0.72rem;color:#94a3b8;font-weight:600">Gói 5 mẫu • ~39.800đ/mẫu</p>
+            </div>
+            <div style="margin-bottom:28px">
+                <h4 style="font-weight:700;color:#111827;margin-bottom:12px;font-size:0.875rem">Phương thức thanh toán</h4>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                    <div class="payment-method selected" onclick="selectPayment(this)">
+                        <div style="width:36px;height:36px;border-radius:10px;background:#a50064;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:8px;line-height:1"><span>mo</span><span>mo</span></div>
+                        <span style="font-weight:700;font-size:0.875rem;color:#111827">Ví MOMO</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment(this)">
+                        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0d9488,#14b8a6);color:white;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-money-bill-transfer text-sm"></i></div>
+                        <span style="font-weight:700;font-size:0.875rem;color:#111827">Chuyển khoản</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment(this)">
+                        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#3b82f6;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-credit-card"></i></div>
+                        <span style="font-weight:700;font-size:0.875rem;color:#111827">Thẻ tín dụng</span>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;gap:10px">
+                <button class="btn-outline" onclick="closeExpandModal()">Hủy</button>
+                <button class="btn-dark" onclick="submitExpandModal()">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="js/script.js"></script>
+</html>

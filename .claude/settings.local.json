@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.xinvoice.vn)",
+      "WebFetch(domain:api.vietqr.io)",
+      "WebFetch(domain:thongtindoanhnghiep.co)",
+      "WebFetch(domain:api.company.namecheck.vn)",
+      "WebFetch(domain:api.masothue.com)",
+      "WebFetch(domain:masothue.com)",
+      "WebFetch(domain:api.wso2.vn)",
+      "WebFetch(domain:api.findhub.vn)",
+      "WebSearch",
+      "WebFetch(domain:esgoo.net)"
+    ]
+  }
+}

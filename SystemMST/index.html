@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxGuard Security System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="login-screen">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <img src="img/logo.jpg" alt="Logo Test" style="width: 70px; height: 70px; border-radius: 16px;">
+                <h1>Đăng nhập</h1>
+                <p class="subtitle">Truy cập hệ thống tra cứu mã số thuế</p>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group"><label>TÀI KHOẢN</label><input type="text" id="username" placeholder="admin" required></div>
+                <div class="input-group"><label>MẬT KHẨU</label><input type="password" id="password" placeholder="123456" required></div>
+                <button type="submit" class="btn-login">Đăng nhập <i class="fas fa-arrow-right"></i></button>
+            </form>
+            <p style="margin-top:15px;font-size:12px;color:#94a3b8;">Gợi ý: admin / 123456</p>
+        </div>
+        <footer class="footer-text">TAXGUARD SECURITY SYSTEM</footer>
+    </div>
+</div>
+
+<!-- ===== APP SHELL ===== -->
+<div id="app-screens" class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <div class="logo-dash">
+                <img src="img/logo.jpg" 
+                alt="Logo Test" 
+                style="width: 70px; height: 70px; border-radius: 100px; object-fit: cover; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                <h2>Hệ thống quản lý MST</h2>
+            </div>
+            <nav>
+                <a class="nav-item active" id="nav-dashboard" onclick="switchScreen('dashboard-content')"><i class="fas fa-th-large"></i> Dashboard</a>
+                <a class="nav-item" id="nav-account" onclick="switchScreen('account-content')"><i class="fas fa-users"></i> Quản lý tài khoản</a>
+                <a class="nav-item" id="nav-tax" onclick="switchScreen('tax-content')"><i class="fas fa-database"></i> Quản lý mã số thuế</a>
+                <a class="nav-item" id="nav-article" onclick="switchScreen('article-content')"><i class="fas fa-newspaper"></i> Quản lý bài viết</a>
+                <a class="nav-item" id="nav-contract" onclick="switchScreen('contract-content')"><i class="fas fa-file-contract"></i> Quản lý hợp đồng</a>
+                <a class="nav-item" id="nav-trust" onclick="switchScreen('trust-content')"><i class="fas fa-star"></i> Đánh giá độ tin cậy</a>
+                <a class="nav-item" id="nav-package" onclick="switchScreen('package-content')"><i class="fas fa-layer-group"></i> Gói dịch vụ</a>
+            </nav>
+        </div>
+        <a class="nav-item logout-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <header class="top-nav">
+            <div class="search-bar"><i class="fas fa-search" style="color:#ccc;"></i><input type="text" placeholder="Tìm kiếm..."></div>
+            <i class="far fa-bell" style="cursor:pointer;font-size:18px;color:#64748b;" onclick="showToast('Không có thông báo mới','info')"></i>
+            <i class="far fa-moon" style="cursor:pointer;font-size:18px;color:#64748b;" onclick="showToast('Giao diện tối đang phát triển','info')"></i>
+            <img src="https://i.pravatar.cc/35" style="border-radius:50%;cursor:pointer;width:35px;height:35px;" onclick="showToast('Trang cá nhân','info')">
+        </header>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard-content" style="display:none;">
+            <h1 style="margin-bottom:20px;font-size:28px;">Dashboard</h1>
+            <div class="stats-grid">
+                <div class="stat-card"><span class="trend">+12.5%</span><div class="icon-box" style="background:#eef2ff;color:#3b82f6;"><i class="fas fa-search"></i></div><h3 id="dash-total-query">2,556</h3><p>Tổng lượt tra cứu</p></div>
+                <div class="stat-card"><span class="trend">+12.5%</span><div class="icon-box" style="background:#ecfdf5;color:#10b981;"><i class="fas fa-users"></i></div><h3 id="dash-active-user">342</h3><p>Người dùng hoạt động</p></div>
+                <div class="stat-card"><span class="trend">+12.5%</span><div class="icon-box" style="background:#fdf2f8;color:#db2777;"><i class="fas fa-file-alt"></i></div><h3 id="dash-contracts">1,256</h3><p>Hợp đồng đã tạo</p></div>
+                <div class="stat-card"><span class="trend" style="color:#ef4444;">+12.5%</span><div class="icon-box" style="background:#fff1f2;color:#ef4444;"><i class="fas fa-exclamation-triangle"></i></div><h3 id="dash-reports">2,556</h3><p>Báo cáo thông tin sai</p></div>
+            </div>
+            <div class="charts-row">
+                <div class="chart-card"><div class="chart-header"><h4>Lượt tra cứu theo ngày</h4><select><option>7 ngày qua</option><option>30 ngày qua</option></select></div><canvas id="lineChart" style="max-height:250px;"></canvas></div>
+                <div class="chart-card"><div class="chart-header"><h4>Hợp đồng được tạo</h4><select><option>7 ngày qua</option><option>30 ngày qua</option></select></div><canvas id="barChart" style="max-height:250px;"></canvas></div>
+            </div>
+            <div class="charts-row">
+                <div class="chart-card"><div class="chart-header"><h4>Phân bổ theo nguồn API</h4><select><option>7 ngày qua</option><option>30 ngày qua</option></select></div><div style="position:relative;height:250px;display:flex;justify-content:center;align-items:center;"><canvas id="pieChart"></canvas></div></div>
+                <div class="chart-card">
+                    <h4 style="margin-bottom:10px;">MST bị báo sai nhiều nhất</h4>
+                    <ul class="mst-list">
+                        <li class="mst-item"><div class="rank rank-1">1</div><div class="mst-info"><strong>0123456789</strong><span>CÔNG TY TNHH ABC</span></div><div class="mst-count"><strong>15</strong><span>báo cáo</span></div></li>
+                        <li class="mst-item"><div class="rank rank-2">2</div><div class="mst-info"><strong>0987654321</strong><span>CÔNG TY CP XYZ</span></div><div class="mst-count"><strong>12</strong><span>báo cáo</span></div></li>
+                        <li class="mst-item"><div class="rank rank-3">3</div><div class="mst-info"><strong>0111222333</strong><span>CÔNG TY TNHH DEF</span></div><div class="mst-count"><strong>10</strong><span>báo cáo</span></div></li>
+                        <li class="mst-item"><div class="rank rank-normal">4</div><div class="mst-info"><strong>0444555666</strong><span>CÔNG TY TNHH GHI</span></div><div class="mst-count"><strong>7</strong><span>báo cáo</span></div></li>
+                        <li class="mst-item"><div class="rank rank-normal">5</div><div class="mst-info"><strong>0777888999</strong><span>CÔNG TY TNHH JKL</span></div><div class="mst-count"><strong>5</strong><span>báo cáo</span></div></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACCOUNTS -->
+        <div id="account-content" style="display:none;">
+            <div class="page-header"><h1 style="font-size:28px;">Quản lý tài khoản</h1><button class="btn-primary" onclick="openAccountModal('add')"><i class="fas fa-plus"></i> Tạo tài khoản</button></div>
+            <div class="stats-grid">
+                <div class="stat-card"><span class="trend">+12.5%</span><div class="icon-box" style="background:#eef2ff;color:#3b82f6;"><i class="fas fa-users"></i></div><h3 id="acc-total">0</h3><p>Tổng số tài khoản</p></div>
+                <div class="stat-card"><span class="trend">+12.5%</span><div class="icon-box" style="background:#ecfdf5;color:#10b981;"><i class="fas fa-user-check"></i></div><h3 id="acc-active">0</h3><p>Đang hoạt động</p></div>
+                <div class="stat-card"><span class="trend">+12.5%</span><div class="icon-box" style="background:#fdf2f8;color:#db2777;"><i class="fas fa-user-shield"></i></div><h3 id="acc-admin">0</h3><p>Tài khoản Admin</p></div>
+                <div class="stat-card"><span class="trend" style="color:#ef4444;">+12.5%</span><div class="icon-box" style="background:#fff1f2;color:#ef4444;"><i class="fas fa-user-slash"></i></div><h3 id="acc-locked">0</h3><p>Tài khoản bị khóa</p></div>
+            </div>
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="filterAccounts('all',this)">Tất cả</button>
+                <button class="tab-btn" onclick="filterAccounts('Admin',this)">Admin</button>
+                <button class="tab-btn" onclick="filterAccounts('User',this)">Người dùng</button>
+                <button class="tab-btn" onclick="filterAccounts('Bị khóa',this)">Bị khóa</button>
+            </div>
+            <div class="table-container">
+                <div class="table-toolbar">
+                    <div class="table-search"><i class="fas fa-search" style="color:#94a3b8;"></i><input type="text" id="acc-search" placeholder="Tìm kiếm..." oninput="renderAccounts()"></div>
+                    <button class="btn-outline" onclick="exportCSV('accounts')"><i class="fas fa-download"></i> Xuất CSV</button>
+                </div>
+                <table><thead><tr><th>TÀI KHOẢN</th><th>VAI TRÒ</th><th>ĐĂNG NHẬP GẦN NHẤT</th><th>SỐ LẦN</th><th>GÓI DỊCH VỤ</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead>
+                <tbody id="acc-table-body"></tbody></table>
+            </div>
+        </div>
+
+        <!-- TAX -->
+        <div id="tax-content" style="display:none;">
+            <div class="page-header"><h1 style="font-size:28px;">Quản lý mã số thuế</h1><button class="btn-outline" onclick="exportCSV('tax')"><i class="fas fa-download"></i> Xuất GD</button></div>
+            <div class="stats-grid">
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-blue"><i class="fas fa-layer-group"></i></div><span class="title">Tổng MST</span></div><div class="value" id="tax-total">0</div></div>
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-green"><i class="fas fa-shield-alt"></i></div><span class="title">Đã xác minh</span></div><div class="value" id="tax-verified">0</div></div>
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-purple"><i class="fas fa-sync-alt"></i></div><span class="title">Cập nhật lần cuối</span></div><div class="value" id="tax-updated">0</div></div>
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-red"><i class="fas fa-exclamation-triangle"></i></div><span class="title">Báo cáo sai</span></div><div class="value" id="tax-wrong">0</div></div>
+            </div>
+            <div class="table-container">
+                <div class="filter-pills" id="tax-filter-pills">
+                    <button class="filter-pill active" onclick="filterTax('all',this)">Tất cả</button>
+                    <button class="filter-pill" onclick="filterTax('today',this)">Hôm nay</button>
+                    <button class="filter-pill" onclick="filterTax('7days',this)">7 ngày</button>
+                    <button class="filter-pill" onclick="filterTax('30days',this)">30 ngày</button>
+                </div>
+                <div class="section-header">
+                    <div class="section-title">Lịch sử tra cứu</div>
+                    <div class="table-search-v2"><i class="fas fa-search" style="color:#94a3b8;"></i><input type="text" id="tax-search" placeholder="Tìm MST, tên công ty..." oninput="renderTax()"></div>
+                </div>
+                <table><thead><tr><th>MÃ SỐ THUẾ</th><th>TÊN CÔNG TY</th><th>NGƯỜI DÙNG</th><th>NGUỒN</th><th>THỜI GIAN</th><th>KẾT QUẢ</th></tr></thead>
+                <tbody id="tax-table-body"></tbody></table>
+                <div class="pagination-container"><div class="pagination-info" id="tax-page-info"></div><div class="page-controls" id="tax-page-controls"></div></div>
+            </div>
+        </div>
+
+        <!-- ARTICLES -->
+        <div id="article-content" style="display:none;">
+            <div class="page-header"><h1 style="font-size:28px;">Quản lý bài viết</h1><button class="btn-primary" onclick="openArticleModal('add')"><i class="fas fa-plus"></i> Tạo bài viết</button></div>
+            <div class="art-toolbar">
+                <div class="tabs-container" style="margin-bottom:0;box-shadow:none;">
+                    <button class="tab-btn active" onclick="filterArticles('all',this)">Tất cả</button>
+                    <button class="tab-btn" onclick="filterArticles('Hoạt động',this)">Đã xuất bản</button>
+                    <button class="tab-btn" onclick="filterArticles('Bản nháp',this)">Bản nháp</button>
+                    <button class="tab-btn" onclick="filterArticles('Bị ẩn',this)">Bị ẩn</button>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <div class="table-search" style="margin:0;"><i class="fas fa-search" style="color:#94a3b8;"></i><input type="text" id="art-search" placeholder="Tìm kiếm bài viết" oninput="renderArticles()"></div>
+                    <button class="btn-outline" onclick="exportCSV('articles')"><i class="fas fa-download"></i> Xuất CSV</button>
+                </div>
+            </div>
+            <div id="art-card-grid" class="art-card-grid"></div>
+        </div>
+
+        <!-- CONTRACTS -->
+        <div id="contract-content" style="display:none;">
+            <div class="page-header"><h1 style="font-size:28px;">Quản lý hợp đồng</h1><button class="btn-primary" onclick="openContractModal('add')"><i class="fas fa-plus"></i> Tạo hợp đồng</button></div>
+            <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-blue"><i class="fas fa-file-alt"></i></div><span class="title">Số lượng hợp đồng đã tạo</span></div><div class="value" id="con-total">0</div></div>
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-purple"><i class="fas fa-file-signature"></i></div><span class="title">Tổng lượt dùng</span></div><div class="value">1,256</div></div>
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-green"><i class="fas fa-download"></i></div><span class="title">Template có sẵn</span></div><div class="value" id="con-templates">0</div></div>
+            </div>
+            <div class="contract-layout">
+                <div class="table-container" style="margin-bottom:0;">
+                    <h3 class="box-title" style="margin-bottom:20px;">Danh sách hợp đồng</h3>
+                    <table><thead><tr><th>TÊN HỢP ĐỒNG</th><th>TEMPLATE</th><th>NGƯỜI TẠO</th><th>NGÀY TẠO</th><th>THAO TÁC</th></tr></thead>
+                    <tbody id="con-table-body"></tbody></table>
+                </div>
+                <div>
+                    <div class="right-sidebar-box">
+                        <div class="box-header"><h3 class="box-title">Template có sẵn</h3><a class="btn-link" onclick="openTemplateModal('add')"><i class="fas fa-plus"></i> Thêm</a></div>
+                        <div class="template-list" id="template-list-container"></div>
+                    </div>
+                    <div class="right-sidebar-box">
+                        <h3 class="box-title" style="margin-bottom:20px;">Thống kê hợp đồng</h3>
+                        <div class="stat-progress">
+                            <div class="stat-progress-header">
+                                <span>Tổng hợp đồng đã tạo</span>
+                                <span id="con-stat-total">0</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="con-stat-total-bar" style="width: 10%; background: #ef4444;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="stat-progress-header">
+                                <span>Template đang dùng</span>
+                                <span id="con-stat-tpl">0/10</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="con-stat-tpl-bar" style="background:#a855f7;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="stat-progress-header">
+                                <span>Slot upload đã dùng</span>
+                                <span>182/748</span>
+                            </div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:25%;background:#0ea5e9;"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRUST -->
+        <div id="trust-content" style="display:none;">
+            <div class="page-header"><h1 style="font-size:28px;">Đánh giá độ tin cậy</h1></div>
+            <div class="stats-grid">
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-green"><i class="far fa-thumbs-up"></i></div><span class="title">Tổng vote tin cậy</span></div><div class="value" id="trust-up">0</div></div>
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-red"><i class="far fa-thumbs-down"></i></div><span class="title">Tổng không tin cậy</span></div><div class="value" id="trust-down">0</div></div>
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-blue"><i class="fas fa-chart-line"></i></div><span class="title">Tỉ lệ tin cậy TB</span></div><div class="value" id="trust-rate">0%</div></div>
+                <div class="stat-card-v2"><div class="top-row"><div class="icon-box-sm icon-yellow"><i class="fas fa-exclamation-triangle" style="color:#ca8a04;"></i></div><span class="title">Báo cáo chưa xử lý</span></div><div class="value" id="trust-pending">0</div></div>
+            </div>
+            <div class="table-container">
+                <div class="trust-tabs">
+                    <div class="trust-tab active" id="tab-btn-report" onclick="switchTrustTab('report')">Báo cáo thông tin sai</div>
+                    <div class="trust-tab" id="tab-btn-history" onclick="switchTrustTab('history')">Lịch sử vote</div>
+                </div>
+                <div id="trust-tab-report">
+                    <div class="tabs-container" style="box-shadow:none;border:1px solid #f1f5f9;">
+                        <button class="tab-btn active" style="background:#dcfce7;color:#16a34a;" onclick="filterReports('all',this)">Tất cả</button>
+                        <button class="tab-btn" onclick="filterReports('Chờ duyệt',this)">Chờ xử lý</button>
+                        <button class="tab-btn" onclick="filterReports('Đang xem xét',this)">Đang xem xét</button>
+                        <button class="tab-btn" onclick="filterReports('Đã giải quyết',this)">Đã giải quyết</button>
+                    </div>
+                    <div class="section-header">
+                        <div class="section-title">Danh sách báo cáo sai</div>
+                        <div class="table-search-v2"><i class="fas fa-search" style="color:#94a3b8;"></i><input type="text" id="report-search" placeholder="Tìm MST, lý do..." oninput="renderReports()"></div>
+                    </div>
+                    <table><thead><tr><th>MÃ SỐ THUẾ</th><th>LÝ DO BÁO CÁO</th><th>NGƯỜI BÁO CÁO</th><th>NGUỒN</th><th>NGÀY</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead>
+                    <tbody id="report-table-body"></tbody></table>
+                </div>
+                <div id="trust-tab-history" style="display:none;">
+                    <h3 class="box-title" style="margin-bottom:20px;">Phân bổ vote theo nguồn API</h3>
+                    <div class="api-cards-grid">
+                        <div class="api-card"><div class="api-header"><div class="api-name">NGUỒN DỮ LIỆU<br>API 1</div><div class="api-badge api-badge-yellow">67% Tin cậy</div></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:67%;background:#eab308;"></div></div><div class="api-stats"><div>Tin cậy<strong>1,240</strong></div><div style="text-align:right;">Không tin cậy<strong style="color:#ef4444;">612</strong></div></div></div>
+                        <div class="api-card"><div class="api-header"><div class="api-name">NGUỒN DỮ LIỆU<br>API 2</div><div class="api-badge api-badge-red">50% Tin cậy</div></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:50%;background:#ef4444;"></div></div><div class="api-stats"><div>Tin cậy<strong>842</strong></div><div style="text-align:right;">Không tin cậy<strong style="color:#ef4444;">842</strong></div></div></div>
+                        <div class="api-card"><div class="api-header"><div class="api-name">NGUỒN DỮ LIỆU<br>API 3</div><div class="api-badge api-badge-green">100% Tin cậy</div></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:100%;background:#22c55e;"></div></div><div class="api-stats"><div>Tin cậy<strong>2,105</strong></div><div style="text-align:right;">Không tin cậy<strong style="color:#ef4444;">0</strong></div></div></div>
+                    </div>
+                    <div class="section-header"><div class="section-title">Lịch sử vote</div></div>
+                    <table><thead><tr><th>MÃ SỐ THUẾ</th><th>NGUỒN</th><th>LOẠI VOTE</th><th>ĐIỂM</th><th>NGƯỜI DÙNG</th><th>NGÀY</th></tr></thead>
+                    <tbody id="vote-history-body"></tbody></table>
+                </div>
+            </div>
+        </div>
+
+        <!-- PACKAGES -->
+        <div id="package-content" style="display:none;">
+            <div class="page-header">
+                <h1 style="font-size:28px;">Gói dịch vụ và thanh toán</h1>
+                <div style="display:flex;gap:10px;">
+                    <button class="btn-outline" onclick="exportCSV('payments')"><i class="fas fa-download"></i> Xuất GD</button>
+                    <button class="btn-primary green" onclick="openPackageModal('add')"><i class="fas fa-plus"></i> Thêm gói mới</button>
+                </div>
+            </div>
+            <div class="pkg-cards-grid" id="pkg-cards-container"></div>
+            <div class="table-container">
+                <div class="box-header"><h3 class="box-title" style="border-left-color:#16a34a;">Doanh thu theo gói</h3><div style="font-size:13px;color:#64748b;font-weight:500;"><i class="far fa-calendar-alt"></i> Tháng 10/2023</div></div>
+                <div id="revenue-breakdown"></div>
+            </div>
+            <div class="table-container">
+                <div class="table-toolbar">
+                    <h3 class="box-title" style="border-left-color:#16a34a;margin:0;">Lịch sử giao dịch</h3>
+                    <select id="payment-filter" style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#475569;outline:none;" onchange="renderPayments()">
+                        <option value="all">Tất cả phương thức</option>
+                        <option value="MOMO">MOMO</option>
+                        <option value="Chuyển khoản">Chuyển khoản</option>
+                    </select>
+                </div>
+                <table><thead><tr><th>MÃ GD</th><th>NGƯỜI DÙNG</th><th>GÓI</th><th>SỐ TIỀN</th><th>PHƯƠNG THỨC</th><th>NGÀY</th></tr></thead>
+                <tbody id="payment-table-body"></tbody></table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ===== MODALS: ACCOUNT ===== -->
+<div id="modal-account" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-account')">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <div class="modal-header-icon"><i class="fas fa-user-plus"></i></div>
+                <div><h2 id="acc-modal-title">Tạo tài khoản</h2><p>Điền thông tin tài khoản mới</p></div>
+            </div>
+            <button class="btn-close-modal" onclick="closeModal('modal-account')"><i class="fas fa-times"></i></button>
+        </div>
+        <input type="hidden" id="acc-edit-id">
+        <div class="form-grid">
+            <div class="form-group"><label>HỌ TÊN</label><input type="text" id="acc-name" placeholder="Nguyễn Văn A"></div>
+            <div class="form-group"><label>EMAIL</label><input type="email" id="acc-email" placeholder="email@example.com"></div>
+            <div class="form-group"><label>MẬT KHẨU</label><input type="password" id="acc-pass" placeholder="••••••••"></div>
+            <div class="form-group"><label>XÁC NHẬN MK</label><input type="password" id="acc-pass2" placeholder="••••••••"></div>
+            <div class="form-group"><label>VAI TRÒ</label><select id="acc-role"><option>User</option><option>Admin</option></select></div>
+            <div class="form-group"><label>GÓI DỊCH VỤ</label><select id="acc-pkg"><option>Free</option><option>Gói 5 mẫu</option><option>Gói Doanh nghiệp</option></select></div>
+            <div class="form-group"><label>TRẠNG THÁI</label><select id="acc-status"><option>Hoạt động</option><option>Bị khóa</option></select></div>
+        </div>
+        <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-account')">Hủy</button><button class="btn-submit" onclick="saveAccount()">Lưu tài khoản</button></div>
+    </div>
+</div>
+<div id="modal-delete-account" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-delete-account')">
+    <div class="modal-delete-content">
+        <div class="warning-icon-wrapper"><i class="fas fa-exclamation-triangle"></i></div>
+        <h2>Xác nhận xóa tài khoản</h2>
+        <p>Bạn có chắc chắn muốn xóa tài khoản <strong id="del-acc-name">"Tài khoản này"</strong> không? Hành động này không thể hoàn tác.</p>
+        <input type="hidden" id="del-acc-id">
+        <div class="delete-footer"><button class="btn-delete-cancel" onclick="closeModal('modal-delete-account')">Hủy</button><button class="btn-delete-confirm" onclick="confirmDeleteAccount()">Xóa</button></div>
+    </div>
+</div>
+
+<!-- ===== MODALS: ARTICLES ===== -->
+<div id="modal-article" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-article')">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <div class="modal-header-icon green"><i class="fas fa-file-alt"></i></div>
+                <div><h2 id="art-modal-title">Tạo bài viết mới</h2><p>Tạo nội dung kiến thức về thuế và doanh nghiệp</p></div>
+            </div>
+            <button class="btn-close-modal" onclick="closeModal('modal-article')"><i class="fas fa-times"></i></button>
+        </div>
+        <input type="hidden" id="art-edit-id">
+        <div class="form-grid">
+            <div class="form-group full-width"><label>TIÊU ĐỀ</label><input type="text" id="art-title" placeholder="VD: Hướng dẫn đăng ký MST mới 2024"></div>
+            <div class="form-group"><label>DANH MỤC</label><select id="art-cat"><option>Đăng ký</option><option>Thuế</option><option>Tuân thủ</option><option>Hướng dẫn</option></select></div>
+            <div class="form-group"><label>TRẠNG THÁI</label><select id="art-status"><option>Bản nháp</option><option>Hoạt động</option><option>Bị ẩn</option></select></div>
+            <div class="form-group full-width"><label>TÓM TẮT</label><input type="text" id="art-summary" placeholder="Mô tả ngắn về bài viết"></div>
+            <div class="form-group full-width">
+                <label>ẢNH BÌA</label>
+                <div class="art-img-upload-area" id="art-img-drop" onclick="document.getElementById('art-img-input').click()">
+                    <img id="art-img-preview" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:10px;">
+                    <div id="art-img-placeholder"><i class="fas fa-image" style="font-size:32px;color:#94a3b8;margin-bottom:8px;"></i><strong style="color:#64748b;">Nhấn để chọn ảnh</strong><span style="color:#94a3b8;font-size:12px;">PNG, JPG, WEBP – Tối đa 5MB</span></div>
+                </div>
+                <input type="file" id="art-img-input" accept="image/*" style="display:none;" onchange="handleArtImgUpload(event)">
+                <button type="button" id="art-img-clear" onclick="clearArtImg()" style="display:none;margin-top:6px;font-size:12px;color:#ef4444;background:none;border:none;cursor:pointer;"><i class="fas fa-times"></i> Xóa ảnh</button>
+            </div>
+            <div class="form-group full-width"><label>NỘI DUNG</label><textarea id="art-content" placeholder="Viết nội dung bài viết..."></textarea></div>
+        </div>
+        <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-article')">Hủy</button><button class="btn-submit green" onclick="saveArticle()">Lưu bài viết</button></div>
+    </div>
+</div>
+<div id="modal-delete-article" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-delete-article')">
+    <div class="modal-delete-content">
+        <div class="warning-icon-wrapper"><i class="far fa-trash-alt"></i></div>
+        <h2>Xóa bài viết</h2>
+        <p>Bạn có chắc chắn muốn xóa bài viết <strong id="del-art-title">"Bài viết này"</strong>?</p>
+        <input type="hidden" id="del-art-id">
+        <div class="delete-footer"><button class="btn-delete-cancel" onclick="closeModal('modal-delete-article')">Hủy</button><button class="btn-delete-confirm" onclick="confirmDeleteArticle()">Xóa</button></div>
+    </div>
+</div>
+
+<!-- ===== MODALS: CONTRACTS ===== -->
+<div id="modal-contract" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-contract')">
+    <div class="modal-content" style="width:520px;">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <div class="modal-header-icon purple"><i class="fas fa-file-signature"></i></div>
+                <div><h2 id="con-modal-title">Tạo hợp đồng mới</h2><p>Điền thông tin hợp đồng</p></div>
+            </div>
+            <button class="btn-close-modal" onclick="closeModal('modal-contract')"><i class="fas fa-times"></i></button>
+        </div>
+        <input type="hidden" id="con-edit-id">
+        <div class="form-grid">
+            <div class="form-group full-width"><label>TÊN HỢP ĐỒNG</label><input type="text" id="con-name" placeholder="VD: HD Mua bán thiết bị điện tử"></div>
+            <div class="form-group"><label>TEMPLATE</label><select id="con-template"><option>Mẫu bán hàng hóa</option><option>Hợp đồng dịch vụ</option><option>Hợp đồng lao động</option></select></div>
+            <div class="form-group"><label>NGƯỜI TẠO</label><input type="text" id="con-creator" placeholder="Tên người tạo"></div>
+        </div>
+        <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-contract')">Hủy</button><button class="btn-submit teal" onclick="saveContract()"><i class="fas fa-save"></i> Lưu</button></div>
+    </div>
+</div>
+<div id="modal-template" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-template')">
+    <div class="modal-content" style="width:520px;">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <div class="modal-header-icon teal"><i class="fas fa-file-upload"></i></div>
+                <div><h2 id="tpl-modal-title">Upload mẫu hợp đồng</h2><p>Tải lên file Word (.docx) làm template</p></div>
+            </div>
+            <button class="btn-close-modal" onclick="closeModal('modal-template')"><i class="fas fa-times"></i></button>
+        </div>
+        <input type="hidden" id="tpl-edit-id">
+        <div class="form-grid">
+            <div class="form-group full-width"><label>TÊN MẪU</label><input type="text" id="tpl-name" placeholder="VD: Hợp đồng mua bán hàng hóa"></div>
+            <div class="form-group"><label>DANH MỤC</label><select id="tpl-cat"><option>Mua bán</option><option>Dịch vụ</option><option>Lao động</option></select></div>
+            <div class="form-group"><label>TRUY CẬP</label><select id="tpl-access"><option>Tất cả người dùng</option><option>Chỉ Admin</option></select></div>
+            <div class="form-group full-width">
+                <label>FILE WORD (.DOCX)</label>
+                <div class="upload-area" onclick="showToast('Giả lập mở hộp thoại chọn file','info')"><i class="fas fa-cloud-upload-alt"></i><strong>Nhấn để chọn file hoặc kéo thả vào đây</strong><span>Hỗ trợ .doc, .docx - Tối đa 10MB</span></div>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-template')">Hủy</button><button class="btn-submit teal" onclick="saveTemplate()"><i class="fas fa-upload"></i> Upload template</button></div>
+    </div>
+</div>
+<div id="modal-delete-contract" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-delete-contract')">
+    <div class="modal-delete-content">
+        <div class="warning-icon-wrapper"><i class="far fa-trash-alt"></i></div>
+        <h2 id="del-con-title-h">Xóa hợp đồng</h2>
+        <p>Bạn có chắc chắn muốn xóa <strong id="del-con-name">"Hợp đồng này"</strong>?</p>
+        <input type="hidden" id="del-con-id"><input type="hidden" id="del-con-type">
+        <div class="delete-footer"><button class="btn-delete-cancel" onclick="closeModal('modal-delete-contract')">Hủy</button><button class="btn-delete-confirm" onclick="confirmDeleteContract()">Xóa</button></div>
+    </div>
+</div>
+
+<!-- ===== MODALS: PACKAGES ===== -->
+<div id="modal-package" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-package')">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <div class="modal-header-icon" id="pkg-modal-icon" style="background:#f97316;"><i class="fas fa-layer-group"></i></div>
+                <div><h2 id="pkg-modal-title">Thêm gói mới</h2><p>Định nghĩa gói và giá bán</p></div>
+            </div>
+            <button class="btn-close-modal" onclick="closeModal('modal-package')"><i class="fas fa-times"></i></button>
+        </div>
+        <input type="hidden" id="pkg-edit-id">
+        <div class="form-grid">
+            <div class="form-group full-width"><label>TÊN GÓI</label><input type="text" id="pkg-name" placeholder="VD: Gói Pro 10 mẫu"></div>
+            <div class="form-group"><label>GIÁ (VNĐ)</label><input type="text" id="pkg-price" placeholder="199000 hoặc Liên hệ"></div>
+            <div class="form-group"><label>SLOT MẪU HD</label><input type="number" id="pkg-slots" placeholder="5" min="0"></div>
+            <div class="form-group"><label>GIỚI HẠN TRA CỨU/NGÀY</label><input type="text" id="pkg-limit" placeholder="Không giới hạn"></div>
+            <div class="form-group"><label>MÀU GÓI</label><select id="pkg-color"><option value="green">Xanh lá (Miễn phí)</option><option value="purple">Tím (Trả phí)</option><option value="orange">Cam (Doanh nghiệp)</option></select></div>
+            <div class="form-group"><label>TRẠNG THÁI</label><select id="pkg-status"><option>Hoạt động</option><option>Tắt</option></select></div>
+            <div class="form-group full-width"><label>MÔ TẢ</label><textarea id="pkg-desc" placeholder="Mô tả nội dung gói..."></textarea></div>
+        </div>
+        <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-package')">Hủy</button><button class="btn-submit green" id="pkg-submit-btn" onclick="savePackage()">Lưu gói</button></div>
+    </div>
+</div>
+<div id="modal-delete-package" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-delete-package')">
+    <div class="modal-delete-content">
+        <div class="warning-icon-wrapper"><i class="fas fa-exclamation-triangle"></i></div>
+        <h2>Xóa gói dịch vụ</h2>
+        <p>Bạn có chắc chắn muốn xóa gói <strong id="del-pkg-name">"Gói này"</strong>?</p>
+        <input type="hidden" id="del-pkg-id">
+        <div class="delete-footer"><button class="btn-delete-cancel" onclick="closeModal('modal-delete-package')">Hủy</button><button class="btn-delete-confirm" onclick="confirmDeletePackage()">Xóa</button></div>
+    </div>
+</div>
+<div id="modal-stat-package" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-stat-package')">
+    <div class="modal-content" style="width:550px;">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <div class="modal-header-icon" style="background:#eff6ff;color:#3b82f6;"><i class="fas fa-chart-bar"></i></div>
+                <div><h2 id="stat-modal-title">Thống kê gói</h2><p>Số liệu người dùng và doanh thu</p></div>
+            </div>
+            <button class="btn-close-modal" onclick="closeModal('modal-stat-package')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="stat-blocks" id="stat-blocks-container"></div>
+        <p style="font-size:13px;color:#1e293b;margin-bottom:15px;">Người dùng 6 tháng qua</p>
+        <div style="height:200px;margin-bottom:20px;"><canvas id="pkgStatChart"></canvas></div>
+        <div class="modal-footer"><button class="btn-cancel" style="width:100%;background:#f1f5f9;color:#1e293b;" onclick="closeModal('modal-stat-package')">ĐÓNG</button></div>
+    </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast-container"></div>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
